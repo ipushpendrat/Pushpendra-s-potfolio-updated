@@ -26,7 +26,7 @@ const skills = [
   "Logistics & Procurement", "Team Leadership"
 ];
 
-const summaryText = "Operations and EdTech professional experienced in academic administration, IT services management, LMS/SIS platforms, automation initiatives, and digital system implementation. Skilled in team leadership, stakeholder coordination, process optimization, and campus IT infrastructure management. Focused on improving operational efficiency, technology adoption, and institutional service delivery.";
+const summaryText = "Results-driven professional with 5+ years of experience in academic operations and educational technology. Skilled in leading digital transformation across multi-campus institutions, implementing enterprise systems (SIS, LMS, mobile platforms), and driving AI-enabled classroom solutions. Proven track record of scaling projects that impact 1900+ students and 600+ staff, enhancing efficiency, student outcomes, and institutional growth.";
 
 export default function About() {
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -50,20 +50,32 @@ export default function About() {
             
             <div className="relative">
               <Quote className="absolute -left-6 -top-6 h-12 w-12 text-white/5 md:-left-12 md:-top-12 md:h-20 md:w-20" />
-              <p className="flex flex-wrap gap-x-2 gap-y-1 text-lg font-medium leading-relaxed text-white/20 md:text-2xl lg:text-3xl tracking-wide">
-                {words.map((word, i) => {
-                  const start = i / words.length;
-                  const end = (i + 1) / words.length;
-                  // Map scroll progress to word opacity
-                  const opacity = useTransform(scrollYProgress, [start, end], [0.15, 1]);
-                  
-                  return (
-                    <motion.span key={i} style={{ opacity }} className="text-white">
-                      {word}
-                    </motion.span>
-                  );
-                })}
-              </p>
+              <div className="flex flex-col gap-6">
+                <h4 className="text-xl md:text-3xl font-bold text-white tracking-tight leading-none bg-gradient-to-r from-white via-white to-white/40 bg-clip-text">
+                  EdTech Strategist | Digital Transformation Leader | Academic Operations Expert
+                </h4>
+                <p className="flex flex-wrap gap-x-2 gap-y-1 text-base font-medium leading-relaxed text-white/20 md:text-xl lg:text-2xl tracking-wide">
+                  {words.map((word, i) => {
+                    const start = i / words.length;
+                    const end = (i + 1) / words.length;
+                    const opacity = useTransform(scrollYProgress, [start, end], [0.15, 1]);
+                    
+                    // Highlights for key metrics and terms
+                    const highlights = ["5+", "1900+", "600+", "SIS,", "LMS,", "AI-enabled", "transformation", "multi-campus"];
+                    const isHighlighted = highlights.some(h => word.includes(h));
+
+                    return (
+                      <motion.span 
+                        key={i} 
+                        style={{ opacity }} 
+                        className={`text-white ${isHighlighted ? "font-black text-white" : "opacity-80"}`}
+                      >
+                        {word}
+                      </motion.span>
+                    );
+                  })}
+                </p>
+              </div>
             </div>
             
             <motion.div 
